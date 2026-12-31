@@ -1,0 +1,16 @@
+{
+  "tooltip": "Home Control (hctl)",
+  "tooltip.alert": "Doorbell alert — click to view",
+  "default.title": "Home Control",
+  "default.message": "Click a camera below to grab a live snapshot.",
+  "placeholder.snapshot": "No snapshot loaded yet",
+  "action.openGate": "Open Gate",
+  "action.drivewayCam": "Driveway",
+  "action.interiorCam": "Interior",
+  "action.refresh": "Refresh",
+  "action.dismiss": "Dismiss",
+  "status.opening": "Opening gate...",
+  "status.opened": "Gate command sent",
+  "status.failed": "Command failed",
+  "status.loading": "Fetching live snapshot..."
+}

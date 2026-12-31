@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+./bin/build
+
+DEST="${PREFIX:-$HOME/.local/bin}"
+mkdir -p "$DEST"
+install -m 0755 dist/hctl "$DEST/hctl"
+echo "Installed $DEST/hctl"

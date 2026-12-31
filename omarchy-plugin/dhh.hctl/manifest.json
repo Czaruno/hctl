@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "dhh.hctl",
+  "name": "Home Control",
+  "version": "1.0.0",
+  "author": "dhh",
+  "description": "Smart home status, Ring doorbell snapshot popup card, and one-click gate controls",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Home Control",
+    "description": "Ring doorbell snapshot popup card and quick gate controls via hctl",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

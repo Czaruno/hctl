@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6F3EE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="hctl">
+<title>hctl</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon.svg">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-left">
+      <div class="brand"><i>h</i>hctl</div>
+      <div class="seg houses" id="houses" role="tablist" aria-label="House"></div>
+    </div>
+    <nav class="seg main-nav" id="view-nav" role="tablist" aria-label="Sections">
+      <button class="on" role="tab" aria-selected="true" data-a="view|overview">Overview</button>
+      <button role="tab" aria-selected="false" data-a="view|rooms">Rooms <span class="cnt num" id="nav-rooms-cnt"></span></button>
+      <button role="tab" aria-selected="false" data-a="view|cameras">Cameras <span class="cnt num" id="nav-cams-cnt"></span></button>
+      <button role="tab" aria-selected="false" data-a="view|systems">Systems</button>
+    </nav>
+    <div class="status">
+      <span><b class="num" id="clock"></b></span>
+      <span id="outside-wrap" hidden><b class="num" id="outside"></b></span>
+      <button class="icon-btn" id="btn-theme" title="Toggle light/dark mode" aria-label="Toggle light/dark mode"></button>
+      <button class="icon-btn" id="btn-refresh" title="Refresh all" aria-label="Refresh all">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="alert-banner" id="alert-banner" hidden>
+    <div class="alert-body">
+      <span class="alert-dot"></span>
+      <div>
+        <b id="alert-title">Alert</b>
+        <small id="alert-msg"></small>
+      </div>
+    </div>
+    <div class="alert-actions" id="alert-actions"></div>
+  </div>
+
+  <!-- VIEW 1: OVERVIEW -->
+  <div id="view-overview">
+    <div class="mast">
+      <div>
+        <span class="lbl" id="eyebrow">hctl</span>
+        <h1 id="house-name">Home</h1>
+        <p class="lede" id="lede">Connecting to house…</p>
+      </div>
+      <div class="routines" id="routines" aria-label="Routines" hidden></div>
+    </div>
+
+    <div class="band-grid">
+      <section class="card s7" id="ov-arrival" hidden></section>
+      <section class="card s5" id="ov-pool" hidden></section>
+    </div>
+
+    <section class="section-block" id="ov-rooms-wrap" hidden>
+      <div class="block-head">
+        <div>
+          <span class="lbl">Everyday Spaces</span>
+          <h2>Key Rooms</h2>
+        </div>
+        <div class="block-acts">
+          <button class="btn sm" data-a="sync-lights" id="btn-sync-lights">Sync lights</button>
+          <button class="btn sm" data-a="view|rooms">All rooms →</button>
+        </div>
+      </div>
+      <div class="room-grid" id="ov-rooms"></div>
+    </section>
+  </div>
+
+  <!-- VIEW 2: ROOMS -->
+  <section id="view-rooms" class="subview" hidden></section>
+
+  <!-- VIEW 3: CAMERAS -->
+  <section id="view-cameras" class="subview" hidden></section>
+
+  <!-- VIEW 4: SYSTEMS -->
+  <section id="view-systems" class="subview" hidden></section>
+
+  <!-- AUTH FALLBACK -->
+  <section class="card auth-card" id="auth-card" hidden>
+    <span class="lbl">Authentication</span>
+    <h2>Connect to hub</h2>
+    <p class="auth-copy">Open this page via Tailscale Serve for automatic sign-in, or enter a bearer token from <code>hctl serve token</code>.</p>
+    <form id="auth-form" class="auth-form">
+      <input type="password" id="auth-input" placeholder="Bearer token" autocomplete="off" spellcheck="false" required>
+      <button type="submit" class="btn primary">Connect</button>
+    </form>
+    <p class="auth-err" id="auth-err" hidden></p>
+  </section>
+</div>
+
+<div class="lightbox" id="lightbox" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>

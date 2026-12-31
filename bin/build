@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+GO=(go)
+if ! command -v go >/dev/null 2>&1 && command -v mise >/dev/null 2>&1; then
+  GO=(mise exec -- go)
+fi
+
+COMMIT=$(git rev-parse --short HEAD 2>/dev/null || echo unknown)
+VERSION=$(git describe --tags --always --dirty 2>/dev/null || echo dev)
+
+mkdir -p dist
+"${GO[@]}" build -ldflags "-X main.version=${VERSION} -X main.commit=${COMMIT}" -o dist/hctl ./cmd/hctl
+ls -lh dist/hctl
