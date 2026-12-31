@@ -12,7 +12,7 @@ import (
 // allowedRemoteServices is the strict allowlist of smart-home services permitted via /api/exec and routines.
 var allowedRemoteServices = map[string]bool{
 	"lutron": true, "pool": true, "wiim": true, "messana": true,
-	"august": true, "ring": true, "nest": true, "c4": true, "lgtv": true, "atv": true, "adt": true, "unifi": true,
+	"august": true, "ring": true, "nest": true, "c4": true, "lgtv": true, "frame": true, "samsung": true, "atv": true, "adt": true, "unifi": true,
 	"awair": true, "kef": true, "avr": true,
 }
 
