@@ -14,6 +14,7 @@ import (
 	"github.com/dhh/hctl/internal/awair"
 	"github.com/dhh/hctl/internal/c4"
 	"github.com/dhh/hctl/internal/config"
+	"github.com/dhh/hctl/internal/frame"
 	"github.com/dhh/hctl/internal/kef"
 	"github.com/dhh/hctl/internal/lgtv"
 	"github.com/dhh/hctl/internal/lutron"
@@ -36,6 +37,7 @@ type HouseInventory struct {
 	Nest       NestInventory     `json:"nest"`
 	C4         C4Inventory       `json:"c4"`
 	LGTV       LGTVInventory     `json:"lgtv"`
+	Frame      FrameInventory    `json:"frame"`
 	ATV        ATVInventory      `json:"atv"`
 	ADT        ADTInventory      `json:"adt"`
 	UniFi      UniFiInventory    `json:"unifi"`
@@ -131,6 +133,13 @@ type LGTVInventory struct {
 	TVs        []lgtv.PublicTV `json:"tvs,omitempty"`
 }
 
+type FrameInventory struct {
+	Configured bool            `json:"configured"`
+	Cached     bool            `json:"cached"`
+	Commands   []string        `json:"commands"`
+	TV         *frame.PublicTV `json:"tv,omitempty"`
+}
+
 type ATVInventory struct {
 	Configured bool               `json:"configured"`
 	Cached     bool               `json:"cached"`
@@ -210,6 +219,9 @@ func runInventory(ctx context.Context, args []string) error {
 		}
 		run("wiim", func() error { _, err := wiim.Discover(ctx); return err })
 		run("lgtv", func() error { _, err := lgtv.Discover(ctx); return err })
+		if frame.IsConfigured() {
+			run("frame", func() error { _, err := frame.Discover(ctx); return err })
+		}
 		run("atv", func() error { _, err := atv.Discover(ctx); return err })
 		if lutron.IsConfigured() {
 			run("lutron", func() error {
@@ -357,6 +369,17 @@ func buildInventory() HouseInventory {
 				"hctl lgtv toast [tv] <message>",
 			},
 		},
+		Frame: FrameInventory{
+			Configured: frame.IsConfigured(),
+			Commands: []string{
+				"hctl frame status [--json]",
+				"hctl frame wake | hctl frame power on|off",
+				"hctl frame art list|current|select <content_id>",
+				"hctl frame art upload <file.jpg> [--matte none] [--show]",
+				"hctl frame art mode on|off | hctl frame art brightness [value]",
+				"hctl frame art matte <content_id> <matte>",
+			},
+		},
 		ATV: ATVInventory{
 			Configured: atv.IsConfigured(),
 			Commands: []string{
@@ -493,6 +516,11 @@ func buildInventory() HouseInventory {
 		for _, t := range tvs {
 			inv.LGTV.TVs = append(inv.LGTV.TVs, lgtv.PublicTV{Name: t.Name, Slug: t.Slug, IP: t.IP, MAC: t.MAC, Model: t.Model, Paired: t.ClientKey != ""})
 		}
+	}
+
+	if pub, ok := frame.LoadCached(); ok {
+		inv.Frame.Cached = true
+		inv.Frame.TV = &pub
 	}
 
 	var atvs []atv.Device
@@ -668,6 +696,11 @@ func printInventoryHuman(inv HouseInventory) {
 			slugs = append(slugs, fmt.Sprintf("%s (%s)", t.Slug, t.IP))
 		}
 		fmt.Printf("  %d TVs: %s\n", len(slugs), strings.Join(slugs, ", "))
+	}
+
+	fmt.Printf("\nFRAME [%s]\n", statusTag(inv.Frame.Configured, inv.Frame.Cached))
+	if inv.Frame.Cached && inv.Frame.TV != nil {
+		fmt.Printf("  %s (%s) mac %s model %s\n", inv.Frame.TV.Name, inv.Frame.TV.Host, inv.Frame.TV.MAC, inv.Frame.TV.Model)
 	}
 
 	fmt.Printf("\nATV [%s]\n", statusTag(inv.ATV.Configured, inv.ATV.Cached))

@@ -19,6 +19,7 @@ import (
 	"github.com/dhh/hctl/internal/awair"
 	"github.com/dhh/hctl/internal/c4"
 	"github.com/dhh/hctl/internal/complete"
+	"github.com/dhh/hctl/internal/frame"
 	"github.com/dhh/hctl/internal/kef"
 	"github.com/dhh/hctl/internal/lgtv"
 	"github.com/dhh/hctl/internal/lutron"
@@ -56,6 +57,7 @@ var services = []service{
 	{name: "nest", desc: "Google Home / Nest cameras & devices (SDM)", configured: nest.IsConfigured, run: nest.Run, complete: nest.Complete},
 	{name: "c4", desc: "Control4 Director automation, AV rooms & devices", configured: c4.IsConfigured, run: c4.Run, complete: c4.Complete},
 	{name: "lgtv", desc: "LG webOS TVs (SSAP + Wake-on-LAN)", configured: lgtv.IsConfigured, run: lgtv.Run, complete: lgtv.Complete},
+	{name: "frame", desc: "Samsung The Frame TV (Tizen WebSocket + Art Mode)", configured: frame.IsConfigured, run: frame.Run, complete: frame.Complete},
 	{name: "atv", desc: "Apple TVs (Companion via pyatv)", configured: atv.IsConfigured, run: atv.Run, complete: atv.Complete},
 	{name: "adt", desc: "ADT Pulse security alarm & sensors", configured: adt.IsConfigured, run: adt.Run, complete: adt.Complete},
 	{name: "unifi", desc: "Ubiquiti UniFi Network gateway, switches, APs & clients", configured: unifi.IsConfigured, run: unifi.Run, complete: unifi.Complete},
@@ -65,6 +67,9 @@ var services = []service{
 }
 
 func findService(name string) *service {
+	if name == "samsung" {
+		name = "frame"
+	}
 	for i := range services {
 		if services[i].name == name {
 			return &services[i]

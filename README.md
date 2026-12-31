@@ -17,6 +17,7 @@ Single-binary, agent-friendly Go CLI and Tailscale house hub for smart-home cont
 | `hctl nest` | Google Home / Nest cameras & devices (SDM) |
 | `hctl c4` | Control4 Director local automation, AV rooms & devices |
 | `hctl lgtv` | LG webOS TVs (SSAP WebSocket + Wake-on-LAN) |
+| `hctl frame` | Samsung The Frame TV (Tizen WebSocket, Art Mode, Wake-on-LAN) |
 | `hctl atv` | Apple TVs (Companion protocol via `pyatv`) |
 | `hctl adt` | ADT Pulse security alarm & door/window/motion sensors |
 | `hctl unifi` | Ubiquiti UniFi Network gateway, switches, APs & clients |
@@ -29,9 +30,11 @@ Single-binary, agent-friendly Go CLI and Tailscale house hub for smart-home cont
 ## Build & Install
 
 ```bash
-./bin/build      # builds dist/hctl
+./bin/build      # builds dist/hctl and dist/hctl-darwin-arm64
 ./bin/install    # builds and installs ~/.local/bin/hctl (override with PREFIX=...)
 ```
+
+Samsung Frame LAN checks: see `FRAME.md`.
 
 ## Agent Discovery & Skill
 
@@ -110,6 +113,13 @@ hctl adt status
 hctl adt zones --open
 hctl adt arm stay
 
+# Samsung The Frame TV (host/MAC live in ~/.config/hctl/frame.json)
+hctl frame login --host 10.10.10.252 --mac f0:70:4f:54:ee:06
+hctl frame status --json
+hctl frame wake
+hctl frame art list --json
+hctl frame art upload ./photo.jpg --matte none --show
+
 # Audit log
 hctl audit --limit 30
 ```
@@ -118,6 +128,7 @@ hctl audit --limit 30
 
 - **Private network only:** `hctl serve` binds to `127.0.0.1:8787` by default and is designed exclusively for private tailnet/VPN access (e.g., `tailscale serve`, never `tailscale funnel` or public port forwarding).
 - Per-service credentials live in `~/.config/hctl/<service>.json` (`0600`), written atomically.
+- Samsung Frame pairing token is stored in `~/.config/hctl/frame.json`. `hctl frame` never deletes artwork from the TV and does not expose `art delete`.
 - Any secret field starting with `op://` is resolved via the 1Password CLI (`op read`) and never overwritten with resolved plaintext on token refresh.
 - Physical-entry commands (`lutron cco trigger`, `august unlock`, `ring open`, `ring mode disarmed`, `adt disarm`) refuse ambiguous multi-target matches and record pre-dispatch audit intent.
 - Non-secret topology/discovery caches live in `~/.cache/hctl/` and power instant tab completion.

@@ -6,8 +6,9 @@ description: |
   Jandy iAquaLink pool and spa/jacuzzi; WiiM multiroom speakers; August smart locks;
   Ring doorbells, cameras, snapshots, gate controllers, and modes; Google Home / Nest
   cameras and events; Ubiquiti UniFi Network switches, APs, Wi-Fi, PoE, and clients;
-  Control4 AV rooms and automation; LG webOS TVs; Apple TVs; and ADT Pulse security
-  alarm & sensors. Use for ANY home automation, room, device, network, or house status request.
+  Control4 AV rooms and automation; LG webOS TVs; Samsung The Frame TV (Art Mode);
+  Apple TVs; and ADT Pulse security alarm & sensors. Use for ANY home automation,
+  room, device, network, or house status request.
 triggers:
   - hctl
   - lights
@@ -48,6 +49,9 @@ triggers:
   - c4
   - apple tv
   - lg tv
+  - frame tv
+  - samsung
+  - art mode
   - adt
   - alarm
   - security
@@ -65,7 +69,7 @@ triggers:
    ```bash
    hctl inventory --json
    ```
-   This returns every configured service (`lutron`, `pool`, `wiim`, `messana`, `august`, `ring`, `nest`, `unifi`, `c4`, `lgtv`, `atv`, `adt`), all cached room/device/schedule slugs, and exact command syntax.
+   This returns every configured service (`lutron`, `pool`, `wiim`, `messana`, `august`, `ring`, `nest`, `unifi`, `c4`, `lgtv`, `frame`, `atv`, `adt`), all cached room/device/schedule slugs, and exact command syntax.
    - If a device or service was recently added, refresh caches with `hctl inventory --sync --json`.
    - For detailed syntax of any service, run `hctl <service> help`.
    - Run `hctl doctor` to verify hub reachability, caches, and services.
@@ -87,6 +91,8 @@ triggers:
 - **Ubiquiti UniFi:** `hctl unifi status`, `hctl unifi devices [device]`, `hctl unifi clients [query] [--wired|--wifi]`, `hctl unifi networks`, `hctl unifi wifi [list|on|off <ssid>]`, `hctl unifi restart <device>`, and `hctl unifi poe cycle <switch> <port>`.
 - **Control4:** `hctl c4 rooms`, `hctl c4 devices`, `hctl c4 room <room> <off|vol|mute|source>`, and `hctl c4 cmd <item> <CMD> [k=v ...]`.
 - **ADT Pulse:** `hctl adt status`, `hctl adt zones [--open]`, `hctl adt arm <stay|away|night> [--force]`, `hctl adt disarm`, and `hctl adt history`.
+- **Samsung The Frame:** `hctl frame status`, `hctl frame wake`, `hctl frame power on|off`, `hctl frame art list|current|select <content_id>`, `hctl frame art upload <file.jpg> [--matte none] [--show]`, `hctl frame art mode on|off`, `hctl frame art brightness [value]`, and `hctl frame art matte <content_id> <matte>`. Pair once with `hctl frame login` (press Allow on the TV). Host and MAC come from `~/.config/hctl/frame.json`. **Never delete artwork** — there is no `art delete` command, and agents must not invent one.
+- **Frame wake:** The TV often drops into deep sleep and off the LAN. Use `hctl frame wake` (Wake-on-LAN to the configured MAC, then wait for `http://<host>:8001/api/v2/`) before Art Mode commands if status reports the API unreachable.
 - **Deterministic routines & rules:** `hctl routines [list|run <name>|save <name> -- <cmd...> ; <cmd...>|capture <name> [--rooms r1,r2] [--shades]]` runs/captures multi-step scenes directly; `hctl rules [list|add|enable|disable|delete]` manages event (Lutron keypad, Ring, Nest), sunrise/sunset, and scheduled automations.
 - **Multi-house hubs:** `hctl houses` lists configured Tailscale hubs; `hctl use <house|local>` switches the default house; pass `hctl --house <slug> ...` to target a specific house for one command without switching defaults.
 - **Audit log:** Commands are logged with timestamp, user, host, verified source (`cli`/`remote:<client>`/`routine`), duration, and result — view via `hctl audit [--limit N] [--service <svc>]`.

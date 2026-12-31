@@ -13,4 +13,5 @@ VERSION=$(git describe --tags --always --dirty 2>/dev/null || echo dev)
 
 mkdir -p dist
 "${GO[@]}" build -ldflags "-X main.version=${VERSION} -X main.commit=${COMMIT}" -o dist/hctl ./cmd/hctl
-ls -lh dist/hctl
+CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 "${GO[@]}" build -ldflags "-X main.version=${VERSION} -X main.commit=${COMMIT}" -o dist/hctl-darwin-arm64 ./cmd/hctl
+ls -lh dist/hctl dist/hctl-darwin-arm64
